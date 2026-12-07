@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Factory Equipment Temperature Monitor</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <h1>Factory Equipment Temperature Monitor</h1>
+    <p>COSC 175 Final Project — by Promise C. Onuigwe</p>
+    <nav>
+      <a href="#about">Purpose</a>
+      <a href="#stations">Stations</a>
+      <a href="#code">C++ Code</a>
+      <a href="#guide">How to Run</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="about" class="box">
+      <h2>Project Purpose &amp; Audience</h2>
+      <p>
+        <strong>Purpose:</strong> Factory equipment can overheat and get damaged if operators do not catch high temperatures early. This C++ program checks station temperatures against maximum safe limits and prints an alert when a reading goes over.
+      </p>
+      <p>
+        <strong>Audience:</strong> Factory floor workers, supervisors, and technicians checking equipment safety.
+      </p>
+    </section>
+
+    <section id="stations" class="box">
+      <h2>Stations &amp; Max Safe Temperatures (<code>stations[4][2]</code>)</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Row</th>
+            <th>Station ID</th>
+            <th>Max Temp (C)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>0</td>
+            <td>101</td>
+            <td>85</td>
+          </tr>
+          <tr>
+            <td>1</td>
+            <td>102</td>
+            <td>75</td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>103</td>
+            <td>140</td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td>104</td>
+            <td>95</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="code" class="box">
+      <h2>C++ Source Code</h2>
+      <pre><code>#include &lt;iostream&gt;
+
+using namespace std;
+
+int main()
+{
+    int stations[4][2] = {
+        {101, 85},
+        {102, 75},
+        {103, 140},
+        {104, 95}
+    };
+
+    int stationId = 0;
+    int tempC = 0;
+    int row = 0;
+
+    cout &lt;&lt; "Enter station ID (101, 102, 103, or 104): ";
+    cout &lt;&lt; "\nEnter a negative number to end: ";
+    cin &gt;&gt; stationId;
+
+    while (stationId &gt;= 0)
+    {
+        row = 0;
+        while (row &lt; 4 &amp;&amp; stations[row][0] != stationId)
+        {
+            row++;
+        }
+
+        if (row &lt; 4)
+        {
+            cout &lt;&lt; "Enter current temperature (C): ";
+            cin &gt;&gt; tempC;
+
+            if (tempC &gt; stations[row][1])
+            {
+                cout &lt;&lt; "ALERT: Station " &lt;&lt; stationId
+                     &lt;&lt; " is over max temp (" &lt;&lt; stations[row][1] &lt;&lt; " C)! Shut down line.\n\n";
+            }
+            else
+            {
+                cout &lt;&lt; "OK: Station " &lt;&lt; stationId
+                     &lt;&lt; " is within safe limit (" &lt;&lt; stations[row][1] &lt;&lt; " C max).\n\n";
+            }
+        }
+        else
+        {
+            cout &lt;&lt; "Invalid station ID\n\n";
+        }
+
+        cout &lt;&lt; "Enter station ID (101, 102, 103, or 104): ";
+        cout &lt;&lt; "\nEnter a negative number to end: ";
+        cin &gt;&gt; stationId;
+    }
+
+    return 0;
+}</code></pre>
+    </section>
+
+    <section id="guide" class="box">
+      <h2>User Guide &amp; Sample Output</h2>
+      <ol>
+        <li>Run the program in <strong>cpp.sh</strong> or compile with <code>g++ main.cpp -o app</code> and run <code>./app</code>.</li>
+        <li>Enter a station ID (<code>101</code>–<code>104</code>) and then enter the current temperature in Celsius.</li>
+        <li>Enter a negative number (like <code>-1</code>) to stop the loop and exit.</li>
+      </ol>
+      <pre class="output">Enter station ID (101, 102, 103, or 104):
+Enter a negative number to end: 101
+Enter current temperature (C): 90
+ALERT: Station 101 is over max temp (85 C)! Shut down line.
+
+Enter station ID (101, 102, 103, or 104):
+Enter a negative number to end: -1</pre>
+    </section>
+  </main>
+
+  <footer>
+    <p>Promise C. Onuigwe — COSC 175 Project Showcase</p>
+    <p>Acknowledgment: Built with HTML and CSS with assistance from Google Gemini AI; C++ code and project details reviewed by the author.</p>
+  </footer>
+</body>
+</html>
