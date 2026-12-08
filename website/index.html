@@ -1,72 +1,78 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Factory Equipment Temperature Monitor</title>
-  <link rel="stylesheet" href="styles.css" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Factory Equipment Temperature Monitor</title>
+    <link rel="stylesheet" href="styles.css">
 </head>
+
 <body>
-  <header>
+
+<header>
     <h1>Factory Equipment Temperature Monitor</h1>
     <p>COSC 175 Final Project — by Promise C. Onuigwe</p>
+
     <nav>
-      <a href="#about">Purpose</a>
-      <a href="#stations">Stations</a>
-      <a href="#code">C++ Code</a>
-      <a href="#guide">How to Run</a>
+        <a href="#about">Purpose</a>
+        <a href="#stations">Stations</a>
+        <a href="#checker">Temperature Checker</a>
+        <a href="#code">C++ Code</a>
+        <a href="#guide">How to Run</a>
     </nav>
-  </header>
+</header>
 
-  <main>
-    <section id="about" class="box">
-      <h2>Project Purpose &amp; Audience</h2>
-      <p>
-        <strong>Purpose:</strong> Factory equipment can overheat and get damaged if operators do not catch high temperatures early. This C++ program checks station temperatures against maximum safe limits and prints an alert when a reading goes over.
-      </p>
-      <p>
-        <strong>Audience:</strong> Factory floor workers, supervisors, and technicians checking equipment safety.
-      </p>
-    </section>
+<section id="about" class="box">
+    <h2>Project Purpose</h2>
+    <p>
+        This project monitors the temperatures of factory equipment.
+        Users enter a station ID and its current temperature. The program
+        checks whether the temperature is within the station's safe limit.
+        If the temperature is too high, it displays an alert.
+    </p>
+</section>
 
-    <section id="stations" class="box">
-      <h2>Stations &amp; Max Safe Temperatures (<code>stations[4][2]</code>)</h2>
-      <table>
-        <thead>
-          <tr>
-            <th>Row</th>
+<section id="stations" class="box">
+    <h2>Station Information</h2>
+    <table>
+        <tr>
             <th>Station ID</th>
-            <th>Max Temp (C)</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>0</td>
-            <td>101</td>
-            <td>85</td>
-          </tr>
-          <tr>
-            <td>1</td>
-            <td>102</td>
-            <td>75</td>
-          </tr>
-          <tr>
-            <td>2</td>
-            <td>103</td>
-            <td>140</td>
-          </tr>
-          <tr>
-            <td>3</td>
-            <td>104</td>
-            <td>95</td>
-          </tr>
-        </tbody>
-      </table>
-    </section>
+            <th>Maximum Temperature</th>
+        </tr>
+        <tr><td>101</td><td>85°C</td></tr>
+        <tr><td>102</td><td>75°C</td></tr>
+        <tr><td>103</td><td>140°C</td></tr>
+        <tr><td>104</td><td>95°C</td></tr>
+    </table>
+</section>
 
-    <section id="code" class="box">
-      <h2>C++ Source Code</h2>
-      <pre><code>#include &lt;iostream&gt;
+<section id="checker" class="box">
+    <h2>Interactive Temperature Checker</h2>
+    <p>Select a station and enter its current temperature to check if it is safe.</p>
+
+    <form id="temperatureForm">
+        <label for="stationId">Select Station ID:</label>
+        <select id="stationId" required>
+            <option value="101">Station 101</option>
+            <option value="102">Station 102</option>
+            <option value="103">Station 103</option>
+            <option value="104">Station 104</option>
+        </select>
+
+        <label for="tempC">Enter Current Temperature (°C):</label>
+        <input type="number" id="tempC" step="any" required>
+
+        <button type="submit">Check Temperature</button>
+    </form>
+
+    <div id="result" aria-live="polite"></div>
+</section>
+
+<section id="code" class="box">
+    <h2>C++ Program Code</h2>
+    <pre><code>
+#include &lt;iostream&gt;
 
 using namespace std;
 
@@ -83,8 +89,8 @@ int main()
     int tempC = 0;
     int row = 0;
 
-    cout &lt;&lt; "Enter station ID (101, 102, 103, or 104): ";
-    cout &lt;&lt; "\nEnter a negative number to end: ";
+    cout &lt;&lt; "Enter station ID (101, 102, 103, or 104): " &lt;&lt; endl;
+    cout &lt;&lt; "Enter a negative number to end: ";
     cin &gt;&gt; stationId;
 
     while (stationId &gt;= 0)
@@ -103,48 +109,95 @@ int main()
             if (tempC &gt; stations[row][1])
             {
                 cout &lt;&lt; "ALERT: Station " &lt;&lt; stationId
-                     &lt;&lt; " is over max temp (" &lt;&lt; stations[row][1] &lt;&lt; " C)! Shut down line.\n\n";
+                     &lt;&lt; " is over max temp (" &lt;&lt; stations[row][1]
+                     &lt;&lt; " C)! Shut down line." &lt;&lt; endl;
             }
             else
             {
                 cout &lt;&lt; "OK: Station " &lt;&lt; stationId
-                     &lt;&lt; " is within safe limit (" &lt;&lt; stations[row][1] &lt;&lt; " C max).\n\n";
+                     &lt;&lt; " is within safe limit (" &lt;&lt; stations[row][1]
+                     &lt;&lt; " C max)." &lt;&lt; endl &lt;&lt; endl;
             }
         }
         else
         {
-            cout &lt;&lt; "Invalid station ID\n\n";
+            cout &lt;&lt; "Invalid station ID";
         }
 
-        cout &lt;&lt; "Enter station ID (101, 102, 103, or 104): ";
-        cout &lt;&lt; "\nEnter a negative number to end: ";
+        cout &lt;&lt; "Enter station ID (101, 102, 103, or 104): " &lt;&lt; endl &lt;&lt; endl;
+        cout &lt;&lt; "Enter a negative number to end: ";
         cin &gt;&gt; stationId;
     }
 
     return 0;
-}</code></pre>
-    </section>
+}
+    </code></pre>
+</section>
 
-    <section id="guide" class="box">
-      <h2>User Guide &amp; Sample Output</h2>
-      <ol>
-        <li>Run the program in <strong>cpp.sh</strong> or compile with <code>g++ main.cpp -o app</code> and run <code>./app</code>.</li>
-        <li>Enter a station ID (<code>101</code>–<code>104</code>) and then enter the current temperature in Celsius.</li>
-        <li>Enter a negative number (like <code>-1</code>) to stop the loop and exit.</li>
-      </ol>
-      <pre class="output">Enter station ID (101, 102, 103, or 104):
-Enter a negative number to end: 101
-Enter current temperature (C): 90
-ALERT: Station 101 is over max temp (85 C)! Shut down line.
+<section id="guide" class="box">
+    <h2>How to Run the C++ Program</h2>
+    <ol>
+        <li>Open a C++ compiler such as OnlineGDB.</li>
+        <li>Copy and paste the C++ code into the editor.</li>
+        <li>Click Run.</li>
+        <li>Enter a station ID: 101, 102, 103, or 104.</li>
+        <li>Enter the current temperature.</li>
+        <li>The program will display an OK message or an alert.</li>
+        <li>Enter a negative number to end the program.</li>
+    </ol>
 
-Enter station ID (101, 102, 103, or 104):
-Enter a negative number to end: -1</pre>
-    </section>
-  </main>
+    <h3>Sample Output</h3>
+    <pre class="output">
+Enter station ID: 103
+Enter current temperature (C): 150
 
-  <footer>
+ALERT: Station 103 is over max temp (140 C)!
+Shut down line.
+    </pre>
+</section>
+
+<footer>
     <p>Promise C. Onuigwe — COSC 175 Project Showcase</p>
-    <p>Acknowledgment: Built with HTML and CSS with assistance from Google Gemini AI; C++ code and project details reviewed by the author.</p>
-  </footer>
+    <p>Created with HTML, CSS, and JavaScript.</p>
+</footer>
+
+<script>
+const limits = {
+    101: 85,
+    102: 75,
+    103: 140,
+    104: 95
+};
+
+const form = document.getElementById("temperatureForm");
+
+form.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const stationId = document.getElementById("stationId").value;
+    const tempC = Number(document.getElementById("tempC").value);
+    const maxTemp = limits[stationId];
+    const result = document.getElementById("result");
+
+    if (tempC > maxTemp) {
+        result.className = "result alert";
+        result.textContent =
+            "ALERT: Station " + stationId +
+            " is over max temp (" + maxTemp +
+            " C)! Shut down line.";
+    } else {
+        result.className = "result safe";
+        result.textContent =
+            "OK: Station " + stationId +
+            " is within safe limit (" + maxTemp +
+            " C max).";
+    }
+});
+</script>
+
 </body>
 </html>
+
+   
+ 
+       
