@@ -1,4 +1,4 @@
- Factory Equipment Temperature Monitor
+ Factory Equipment Temperature Monitor.   Project Website: [Click here to visit my Factory Equipment Temperature Monitor](https://promise4333.github.io/final-project-equipment-temperature-monitor/website/)
 
 COSC 175 – Final Project 
 Created by: Promise C. Onuigwe
